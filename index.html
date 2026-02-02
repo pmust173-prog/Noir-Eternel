@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr-DZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noir Éternel – Parfums de Luxe • Algérie</title>
+    <meta name="description" content="Noir Éternel — parfums de niche luxueux pour l'âme éternelle. Livraison 24–72h en Algérie. Paiement à la livraison.">
+    <script>
+        tailwind = window.tailwind || {};
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#c9a96e',
+                        'rose-gold': '#d4a574',
+                        crimson: '#8b1a1a'
+                    }
+                }
+            }
+        };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="noir-style.css">
+</head>
+<body class="bg-black text-white overflow-x-hidden">
+
+     <div id="preloader" class="fixed inset-0 bg-black z-50 flex items-center justify-center">
+         <div class="relative">
+             <div class="luxury-spinner"></div>
+             <div class="absolute inset-0 flex items-center justify-center">
+                 <span class="text-gold text-sm tracking-widest font-light opacity-70">NOIR ÉTERNEL</span>
+             </div>
+         </div>
+     </div>
+
+     <!-- Navigation -->
+     <nav class="fixed top-0 w-full z-50 bg-black/20 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="logo">
+                <h1 class="text-2xl font-light tracking-widest text-gold">Noir Éternel</h1>
+            </div>
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#for-her" class="text-gold/90 hover:text-gold transition-colors font-light tracking-wide">For Her</a>
+                <a href="#for-him" class="text-gold/90 hover:text-gold transition-colors font-light tracking-wide">For Him</a>
+                <a href="#testimonials" class="text-gold/90 hover:text-gold transition-colors font-light tracking-wide">Reviews</a>
+                <button id="desktop-cart-toggle" class="relative text-gold/90 hover:text-gold transition-colors font-light tracking-wide flex items-center gap-2">
+                    <span>Cart</span>
+                    <span id="desktop-cart-count" class="min-w-[1.25rem] h-5 px-2 bg-gradient-to-r from-gold to-rose-gold text-black text-xs font-bold rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button class="text-gold md:hidden" id="mobile-menu-btn" aria-label="Open menu">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <section id="home" class="hero min-h-screen relative flex items-center justify-center pt-24">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=1920&h=1080&fit=crop&sat=-50&bri=-20" alt="Dark luxury perfume bottle on black velvet background" class="w-full h-full object-cover" loading="eager">
+            <div class="absolute inset-0 bg-gradient-to-br from-black/85 via-black/70 to-black/90"></div>
+        </div>
+
+        <canvas id="particles-canvas" class="absolute inset-0"></canvas>
+        <div class="noise-texture"></div>
+
+        <div class="absolute inset-0 flex items-end justify-center pb-16 md:pb-24 z-10">
+            <div id="perfume-bottle" class="relative floating-bottle">
+                <img id="perfume-bottle-img" src="oud-tom-ford-fragrance-bottle.jpg" alt="Noir Éternel luxury perfume bottle" class="w-64 md:w-96 mx-auto drop-shadow-2xl object-contain relative z-10" loading="eager" fetchpriority="high" decoding="async" width="384" height="640">
+                <div class="mist-container absolute inset-0 pointer-events-none">
+                    <div class="mist mist-1"></div>
+                    <div class="mist mist-2"></div>
+                    <div class="mist mist-3"></div>
+                    <div class="mist mist-4"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto pb-56 md:pb-0">
+            <div id="hero-logo" class="hero-logo inline-block relative">
+                <svg class="hero-logo-ring mx-auto" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+                    <circle cx="150" cy="150" r="135" stroke="#c9a96e" stroke-width="3" stroke-dasharray="650 300" stroke-linecap="round"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <div class="hero-logo-word">NOIR</div>
+                    <div class="flex items-center mt-2">
+                        <div class="hero-logo-word">ÉTERNEL</div>
+                        <div class="hero-logo-slash" aria-hidden="true">/</div>
+                    </div>
+                </div>
+            </div>
+
+            <p id="hero-tagline" class="mt-8 text-lg md:text-2xl text-gray-300 font-light tracking-wide font-cormorant">
+                "Where darkness meets eternity in every drop"
+            </p>
+            <div id="hero-cta" class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+                <button id="discover-fragrances-btn" class="px-8 py-3 bg-gradient-to-r from-gold to-rose-gold text-black font-light tracking-wider rounded-full hover:shadow-lg hover:shadow-gold/25 transition-all duration-300 liquid-button">Discover Fragrances</button>
+                <button id="exclusive-access-btn" class="px-8 py-3 border border-gold/50 text-gold font-light tracking-wider rounded-full hover:bg-gold/10 transition-all duration-300">Exclusive Access</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Badge Bar -->
+    <section class="py-6 px-6 bg-gradient-to-b from-black to-gray-950 border-b border-white/5">
+        <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            <div class="flex flex-col items-center gap-1">
+                <div class="w-8 h-8 text-gold"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></div>
+                <span class="text-xs text-gray-400">Produits Authentiques</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+                <div class="w-8 h-8 text-gold"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg></div>
+                <span class="text-xs text-gray-400">Livraison 24–72h</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+                <div class="w-8 h-8 text-gold"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+                <span class="text-xs text-gray-400">Paiement à la Livraison</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+                <a href="https://wa.me/213125678934" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1 group">
+                    <div class="w-8 h-8 text-gold group-hover:text-gold/80 transition-colors"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 012.42 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.18-.31.08-1.26.33-.33-.08.09-1.27.02-.31-.19-.29a7.744 7.744 0 01-1.18-4.15c0-4.54 3.7-8.24 8.24-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.12.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-2.23-.74-1.27-1.2-2.79-1.32-2.96-.12-.16-.01-.25.06-.33.06-.06.13-.16.22-.25.11-.14.23-.29.28-.34.09-.12.12-.22.07-.35-.04-.13-.42-1.03-.58-1.41-.16-.39-.32-.34-.42-.35-.1 0-.22-.01-.34-.01z"/></svg></div>
+                    <span class="text-xs text-gray-400 group-hover:text-gold/80 transition-colors">WhatsApp Support</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="for-her" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h3 class="text-5xl md:text-6xl font-extralight mb-4 tracking-wider">For Her</h3>
+                <p class="text-gray-400 text-lg font-light">Soft radiance, velvet florals, golden skin</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="fragrance-card group relative bg-gradient-to-br from-gray-900/50 to-black/50 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden hover:border-gold/30 transition-all duration-500 cursor-pointer">
+                    <div class="absolute top-4 right-4 z-10"><span class="px-3 py-1 bg-rose-gold/20 text-rose-gold text-xs tracking-wider rounded-full border border-rose-gold/30">ICONIC</span></div>
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="T08C-01_CHAMPACA_ABSOLUTE_50ML_1024x1024.webp" alt="Champaca Absolute perfume bottle" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:brightness-110" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-8 text-center">
+                        <h4 class="text-3xl font-light mb-2 text-gold">Champaca Absolute</h4>
+                        <p class="text-gray-400 mb-6 font-light">A floral gold aura</p>
+                        <div class="fragrance-notes hidden group-hover:block mt-6 space-y-3">
+                            <div class="text-sm"><span class="text-rose-gold">Top Notes:</span> Neroli, Pear</div>
+                            <div class="text-sm"><span class="text-gold">Heart Notes:</span> Champaca, Jasmine</div>
+                            <div class="text-sm"><span class="text-crimson">Base Notes:</span> Amber, Vanilla</div>
+                        </div>
+                        <div class="mt-6"><span class="product-price text-2xl font-light text-gold">49,900 DZD</span></div>
+                        <div class="mt-2 text-xs text-gray-500 font-light tracking-wide">50 ml – Extrait de Parfum – 10+ hours longevity</div>
+                    </div>
+                </div>
+
+                <div class="fragrance-card group relative bg-gradient-to-br from-gray-900/50 to-black/50 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden hover:border-gold/30 transition-all duration-500 cursor-pointer">
+                    <div class="absolute top-4 right-4 z-10"><span class="px-3 py-1 bg-crimson/20 text-crimson text-xs tracking-wider rounded-full border border-crimson/30">NEW</span></div>
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="pexels-photo-13767417.webp" alt="Rose silk perfume bottle" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:brightness-110" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-8 text-center">
+                        <h4 class="text-3xl font-light mb-2 text-gold">Rose Silk</h4>
+                        <p class="text-gray-400 mb-6 font-light">Soft petals, clean skin</p>
+                        <div class="fragrance-notes hidden group-hover:block mt-6 space-y-3">
+                            <div class="text-sm"><span class="text-rose-gold">Top Notes:</span> Bergamot, Lychee</div>
+                            <div class="text-sm"><span class="text-gold">Heart Notes:</span> Rose, Peony</div>
+                            <div class="text-sm"><span class="text-crimson">Base Notes:</span> Musk, Sandalwood</div>
+                        </div>
+                        <div class="mt-6"><span class="product-price text-2xl font-light text-gold">46,500 DZD</span></div>
+                        <div class="mt-2 text-xs text-gray-500 font-light tracking-wide">50 ml – Extrait de Parfum – 10+ hours longevity</div>
+                    </div>
+                </div>
+
+                <div class="fragrance-card group relative bg-gradient-to-br from-gray-900/50 to-black/50 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden hover:border-gold/30 transition-all duration-500 cursor-pointer">
+                    <div class="absolute top-4 right-4 z-10"><span class="px-3 py-1 bg-gold/20 text-gold text-xs tracking-wider rounded-full border border-gold/30">EXCLUSIVE</span></div>
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1608248597788-357f3fc85933?w=600&h=600&fit=crop&auto=format&q=80" alt="Golden dusk perfume bottle" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:brightness-110" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-8 text-center">
+                        <h4 class="text-3xl font-light mb-2 text-gold">Golden Dusk</h4>
+                        <p class="text-gray-400 mb-6 font-light">Warm light, slow nights</p>
+                        <div class="fragrance-notes hidden group-hover:block mt-6 space-y-3">
+                            <div class="text-sm"><span class="text-rose-gold">Top Notes:</span> Mandarin, Pink Pepper</div>
+                            <div class="text-sm"><span class="text-gold">Heart Notes:</span> Tuberose, Honey</div>
+                            <div class="text-sm"><span class="text-crimson">Base Notes:</span> Tonka, Amber</div>
+                        </div>
+                        <div class="mt-6"><span class="product-price text-2xl font-light text-gold">55,000 DZD</span></div>
+                        <div class="mt-2 text-xs text-gray-500 font-light tracking-wide">50 ml – Extrait de Parfum – 10+ hours longevity</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="for-him" class="py-24 px-6 bg-gradient-to-b from-black to-gray-950">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h3 class="text-5xl md:text-6xl font-extralight mb-4 tracking-wider">For Him</h3>
+                <p class="text-gray-400 text-lg font-light">Dark woods, spice, precision</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="fragrance-card group relative bg-gradient-to-br from-gray-900/50 to-black/50 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden hover:border-gold/30 transition-all duration-500 cursor-pointer">
+                    <div class="absolute top-4 right-4 z-10"><span class="px-3 py-1 bg-crimson/20 text-crimson text-xs tracking-wider rounded-full border border-crimson/30">LIMITED</span></div>
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="oud-tom-ford-fragrance-bottle.jpg" alt="Oud noir perfume bottle" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:brightness-110" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-8 text-center">
+                        <h4 class="text-3xl font-light mb-2 text-gold">Oud Noir</h4>
+                        <p class="text-gray-400 mb-6 font-light">Smoke, leather, shadow</p>
+                        <div class="fragrance-notes hidden group-hover:block mt-6 space-y-3">
+                            <div class="text-sm"><span class="text-crimson">Top Notes:</span> Saffron, Cardamom</div>
+                            <div class="text-sm"><span class="text-gold">Heart Notes:</span> Oud, Cedar</div>
+                            <div class="text-sm"><span class="text-rose-gold">Base Notes:</span> Leather, Amber</div>
+                        </div>
+                        <div class="mt-6"><span class="product-price text-2xl font-light text-gold">62,000 DZD</span></div>
+                        <div class="mt-2 text-xs text-gray-500 font-light tracking-wide">50 ml – Extrait de Parfum – 10+ hours longevity</div>
+                    </div>
+                </div>
+
+                <div class="fragrance-card group relative bg-gradient-to-br from-gray-900/50 to-black/50 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden hover:border-gold/30 transition-all duration-500 cursor-pointer">
+                    <div class="absolute top-4 right-4 z-10"><span class="px-3 py-1 bg-gold/20 text-gold text-xs tracking-wider rounded-full border border-gold/30">SIGNATURE</span></div>
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1594035910215-a419b6775c5c?w=600&h=600&fit=crop&auto=format&q=80" alt="Shadow cedar perfume bottle" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:brightness-110" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-8 text-center">
+                        <h4 class="text-3xl font-light mb-2 text-gold">Shadow Cedar</h4>
+                        <p class="text-gray-400 mb-6 font-light">Clean power, deep wood</p>
+                        <div class="fragrance-notes hidden group-hover:block mt-6 space-y-3">
+                            <div class="text-sm"><span class="text-crimson">Top Notes:</span> Bergamot, Pepper</div>
+                            <div class="text-sm"><span class="text-gold">Heart Notes:</span> Cedar, Vetiver</div>
+                            <div class="text-sm"><span class="text-rose-gold">Base Notes:</span> Musk, Incense</div>
+                        </div>
+                        <div class="mt-6"><span class="product-price text-2xl font-light text-gold">54,500 DZD</span></div>
+                        <div class="mt-2 text-xs text-gray-500 font-light tracking-wide">50 ml – Extrait de Parfum – 10+ hours longevity</div>
+                    </div>
+                </div>
+
+                <div class="fragrance-card group relative bg-gradient-to-br from-gray-900/50 to-black/50 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden hover:border-gold/30 transition-all duration-500 cursor-pointer">
+                    <div class="absolute top-4 right-4 z-10"><span class="px-3 py-1 bg-rose-gold/20 text-rose-gold text-xs tracking-wider rounded-full border border-rose-gold/30">RARE</span></div>
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1587019158091-1a103c5dd0b6?w=600&h=600&fit=crop&auto=format&q=80" alt="Black spice perfume bottle" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:brightness-110" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-8 text-center">
+                        <h4 class="text-3xl font-light mb-2 text-gold">Black Spice</h4>
+                        <p class="text-gray-400 mb-6 font-light">Spice cut with steel</p>
+                        <div class="fragrance-notes hidden group-hover:block mt-6 space-y-3">
+                            <div class="text-sm"><span class="text-crimson">Top Notes:</span> Clove, Ginger</div>
+                            <div class="text-sm"><span class="text-gold">Heart Notes:</span> Tobacco, Iris</div>
+                            <div class="text-sm"><span class="text-rose-gold">Base Notes:</span> Patchouli, Tonka</div>
+                        </div>
+                        <div class="mt-6"><span class="product-price text-2xl font-light text-gold">58,750 DZD</span></div>
+                        <div class="mt-2 text-xs text-gray-500 font-light tracking-wide">50 ml – Extrait de Parfum – 10+ hours longevity</div>
+                    </div>
+                </div>
+
+                <div class="fragrance-card group relative bg-gradient-to-br from-gray-900/50 to-black/50 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden hover:border-gold/30 transition-all duration-500 cursor-pointer">
+                    <div class="absolute top-4 right-4 z-10"><span class="px-3 py-1 bg-crimson/20 text-crimson text-xs tracking-wider rounded-full border border-crimson/30">NEW</span></div>
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=600&h=600&fit=crop&sat=-100&bri=-30&hue=20" alt="Crimson dawn perfume bottle" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:brightness-110" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-8 text-center">
+                        <h4 class="text-3xl font-light mb-2 text-gold">Crimson Dawn</h4>
+                        <p class="text-gray-400 mb-6 font-light">First light, dark fire</p>
+                        <div class="fragrance-notes hidden group-hover:block mt-6 space-y-3">
+                            <div class="text-sm"><span class="text-crimson">Top Notes:</span> Blood Orange, Saffron</div>
+                            <div class="text-sm"><span class="text-gold">Heart Notes:</span> Black Pepper, Papyrus</div>
+                            <div class="text-sm"><span class="text-rose-gold">Base Notes:</span> Oud, Myrrh</div>
+                        </div>
+                        <div class="mt-6"><span class="product-price text-2xl font-light text-gold">61,200 DZD</span></div>
+                        <div class="mt-2 text-xs text-gray-500 font-light tracking-wide">50 ml – Extrait de Parfum – 10+ hours longevity</div>
+                    </div>
+                </div>
+
+                <div class="fragrance-card group relative bg-gradient-to-br from-gray-900/50 to-black/50 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden hover:border-gold/30 transition-all duration-500 cursor-pointer">
+                    <div class="absolute top-4 right-4 z-10"><span class="px-3 py-1 bg-gold/20 text-gold text-xs tracking-wider rounded-full border border-gold/30">EXCLUSIVE</span></div>
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1594035910215-a419b6775c5c?w=600&h=600&fit=crop&sat=-100&bri=-30&hue=40" alt="Dark vetiver perfume bottle" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:brightness-110" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-8 text-center">
+                        <h4 class="text-3xl font-light mb-2 text-gold">Dark Vetiver</h4>
+                        <p class="text-gray-400 mb-6 font-light">Earth, night, roots</p>
+                        <div class="fragrance-notes hidden group-hover:block mt-6 space-y-3">
+                            <div class="text-sm"><span class="text-crimson">Top Notes:</span> Grapefruit, Cardamom</div>
+                            <div class="text-sm"><span class="text-gold">Heart Notes:</span> Vetiver, Fig</div>
+                            <div class="text-sm"><span class="text-rose-gold">Base Notes:</span> Oakmoss, Sandalwood</div>
+                        </div>
+                        <div class="mt-6"><span class="product-price text-2xl font-light text-gold">56,800 DZD</span></div>
+                        <div class="mt-2 text-xs text-gray-500 font-light tracking-wide">50 ml – Extrait de Parfum – 10+ hours longevity</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="py-24 px-6 bg-gradient-to-b from-gray-950 to-black">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h3 class="text-6xl md:text-7xl font-extralight mb-6 tracking-wider">Voices of Distinction</h3>
+                <p class="text-gray-400 text-lg font-light tracking-wide">Words from those who understand luxury</p>
+            </div>
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="testimonial-card group relative bg-gradient-to-br from-gray-900/50 to-black/50 backdrop-blur-xl border border-white/10 rounded-2xl p-8 hover:border-gold/30 transition-all duration-700 cursor-pointer">
+                    <div class="text-center">
+                        <blockquote class="text-xl md:text-2xl font-cormorant italic text-gray-300 mb-6 leading-relaxed">"Noir Éternel captures what luxury should feel like — timeless and powerful."</blockquote>
+                        <div class="text-gold"><p class="font-light tracking-wider">Élodie R.</p><p class="text-sm text-gold/70 font-light">Monaco</p></div>
+                    </div>
+                </div>
+                <div class="testimonial-card group relative bg-gradient-to-br from-gray-900/50 to-black/50 backdrop-blur-xl border border-white/10 rounded-2xl p-8 hover:border-gold/30 transition-all duration-700 cursor-pointer">
+                    <div class="text-center">
+                        <blockquote class="text-xl md:text-2xl font-cormorant italic text-gray-300 mb-6 leading-relaxed">"The depth and longevity are unmatched. My signature scent now."</blockquote>
+                        <div class="text-gold"><p class="font-light tracking-wider">Karim A.</p><p class="text-sm text-gold/70 font-light">Dubai</p></div>
+                    </div>
+                </div>
+                <div class="testimonial-card group relative bg-gradient-to-br from-gray-900/50 to-black/50 backdrop-blur-xl border border-white/10 rounded-2xl p-8 hover:border-gold/30 transition-all duration-700 cursor-pointer">
+                    <div class="text-center">
+                        <blockquote class="text-xl md:text-2xl font-cormorant italic text-gray-300 mb-6 leading-relaxed">"Wearing Crimson Dawn feels like wearing secrets."</blockquote>
+                        <div class="text-gold"><p class="font-light tracking-wider">Sofia M.</p><p class="text-sm text-gold/70 font-light">Paris</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black border-t border-white/10 py-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="border-t border-white/10 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2024 Noir Éternel. All rights reserved. | Luxury Niche Fragrances</p>
+                <div class="mt-6 text-center text-gray-500 text-sm">
+                    <p>Follow on Instagram:
+                        <a href="https://instagram.com/musta.deo_11" target="_blank" rel="noopener noreferrer" class="text-gold hover:text-gold/80 transition-colors">
+                            @musta.deo_11
+                        </a>
+                    </p>
+                    <p class="mt-1">Site créé par Mustafa</p>
+                </div>
+                <div class="mt-6 text-center text-gray-500 text-xs">
+                    <p>Livraison partout en Algérie • 24–72h à Alger et proche banlieue • Paiement à la livraison disponible | Commandes WhatsApp: <a href="https://wa.me/213125678934" target="_blank" rel="noopener noreferrer" class="text-gold hover:text-gold/80 transition-colors">+213 125678934</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <aside id="mini-cart" class="fixed top-0 right-0 h-full w-full max-w-sm bg-black/95 backdrop-blur-xl border-l border-white/10 z-50">
+        <div class="p-6 flex justify-between items-center border-b border-white/10">
+            <h3 class="text-gold text-lg tracking-wider font-light">Your Collection</h3>
+            <button id="close-cart" class="text-gold text-2xl" aria-label="Close cart">&times;</button>
+        </div>
+        <div class="p-6 space-y-4 overflow-y-auto" style="height: calc(100% - 160px);">
+            <div id="empty-cart" class="text-center text-gray-400">Your cart is empty.</div>
+            <div id="cart-items" class="space-y-4"></div>
+        </div>
+        <div class="p-6 border-t border-white/10">
+            <div class="flex justify-between text-gray-300 mb-4"><span>Total</span><span id="cart-total" class="text-gold">0 DZD</span></div>
+            <button id="checkout-btn" class="w-full px-6 py-3 bg-gradient-to-r from-gold to-rose-gold text-black font-light tracking-wider rounded-full hover:shadow-lg hover:shadow-gold/25 transition-all duration-300">Commander via WhatsApp</button>
+        </div>
+    </aside>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+    <script src="noir-script.js"></script>
+</body>
+</html>
